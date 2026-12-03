@@ -1,6 +1,6 @@
 # Blog
 
-Astro-Blog, veröffentlicht unter https://jhnns-ai.github.io
+Astro-Blog, veröffentlicht unter https://jhnns-lng.github.io
 
 ## Befehle
 
