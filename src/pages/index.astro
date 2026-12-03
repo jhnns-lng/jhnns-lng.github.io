@@ -1,0 +1,26 @@
+---
+import PostList from '../components/PostList.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = (await getPosts()).slice(0, 5);
+---
+
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<h1>{SITE_TITLE}</h1>
+	<p class="lead">{SITE_DESCRIPTION}</p>
+
+	<h2>Neueste Beiträge</h2>
+	<PostList posts={posts} />
+	<p><a href="/blog/">Alle Beiträge →</a></p>
+</BaseLayout>
+<style>
+	.lead {
+		font-size: 1.15em;
+		color: var(--muted);
+	}
+	h2 {
+		margin-top: 2.5rem;
+	}
+</style>

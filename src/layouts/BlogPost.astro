@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+import BaseLayout from './BaseLayout.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate, heroImage, heroImageAlt, draft } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} image={heroImage} noindex={draft}>
+	<article class="prose">
+		<header class="post-header">
+			{draft && <p class="draft-badge">Entwurf – nur lokal sichtbar</p>}
+			<h1>{title}</h1>
+			<p class="meta">
+				<FormattedDate date={pubDate} />
+				{updatedDate && (
+					<>
+						{' · '}aktualisiert am <FormattedDate date={updatedDate} />
+					</>
+				)}
+			</p>
+		</header>
+		{heroImage && (
+			<Image class="hero-image" width={1440} src={heroImage} alt={heroImageAlt ?? ''} loading="eager" />
+		)}
+		<slot />
+	</article>
+</BaseLayout>
+<style>
+	.post-header {
+		margin-bottom: 2rem;
+	}
+	.post-header h1 {
+		margin-bottom: 0.25rem;
+	}
+	.meta {
+		margin: 0;
+		color: var(--muted);
+	}
+	.draft-badge {
+		display: inline-block;
+		margin: 0 0 0.75rem;
+		padding: 0.1rem 0.6rem;
+		border: 1px solid currentColor;
+		border-radius: 999px;
+		color: var(--warn);
+		font-size: 0.85em;
+	}
+	.hero-image {
+		margin-bottom: 2rem;
+	}
+</style>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 140" width="640" height="140" font-family="system-ui, sans-serif" font-size="16">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5f6672"/>
+    </marker>
+  </defs>
+  <rect width="640" height="140" fill="#ffffff"/>
+  <g fill="#f4f5f7" stroke="#5f6672" stroke-width="1.5">
+    <rect x="10" y="40" width="160" height="60" rx="8"/>
+    <rect x="240" y="40" width="160" height="60" rx="8"/>
+    <rect x="470" y="40" width="160" height="60" rx="8"/>
+  </g>
+  <g stroke="#5f6672" stroke-width="1.5" marker-end="url(#pfeil)">
+    <line x1="170" y1="70" x2="236" y2="70"/>
+    <line x1="400" y1="70" x2="466" y2="70"/>
+  </g>
+  <g fill="#111418" text-anchor="middle">
+    <text x="90" y="76">git push</text>
+    <text x="320" y="76">GitHub Actions</text>
+    <text x="550" y="76">GitHub Pages</text>
+  </g>
+</svg>
